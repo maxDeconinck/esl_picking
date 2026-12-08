@@ -229,10 +229,18 @@ class Global {
 
     // Si le produit n'a pu de stock disponible, on la dissocie l'étiquette du produit
     if(stockToDisplay === 0) {
+      await Minew.addGoodsToStore({
+        productId: 'temp-' + device.emplacement,
+        emplacement: device.emplacement
+      });
+
+      // On associe à l'étiquette le template "no_product" pour indiquer qu'aucun produit n'est associé à l'étiquette et on arrête le processus de mise à jour de l'affichage
       await Minew.changeTagDisplay(device.mac, {
         mode: "no_product",
         idData: 'temp-' + device.emplacement // On utilise un identifiant temporaire pour que Minew puisse faire le lien entre les données et l'étiquette
       });
+
+      return ({ error: "Device is not associated with any product" });
 
       console.log(`⚠️ Device ${device.id} (${device.mac}) has no stock available, resetting display to no_product mode`);
 
