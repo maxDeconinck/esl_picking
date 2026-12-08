@@ -186,6 +186,9 @@ router.get('/update-all-screens', async (req, res) => {
         let devices;
         if(req.query.id ) {
           devices = await Device.findById(req.query.id);
+          if (!Array.isArray(devices)) {
+            devices = [devices];
+          }
         } else {
           devices = await Device.findAll();
         }
