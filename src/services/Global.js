@@ -227,6 +227,18 @@ class Global {
       stockToDisplay = stockToDisplay.toFixed(2); // Afficher 2 décimales si la quantité n'est pas un entier
     }
 
+    // Si le produit n'a pu de stock disponible, on la dissocie l'étiquette du produit
+    if(stockToDisplay === 0) {
+      await Minew.changeTagDisplay(device.mac, {
+        mode: "no_product",
+        idData: 'temp-' + device.emplacement // On utilise un identifiant temporaire pour que Minew puisse faire le lien entre les données et l'étiquette
+      });
+
+      console.log(`⚠️ Device ${device.id} (${device.mac}) has no stock available, resetting display to no_product mode`);
+
+      return ({ error: "Device is not associated with any product" });
+    }
+
     let numLot = stock[0].batch_number || "N/A";
     if(device.serial === 'serial'){
       numLot = ''; // Si le produit est en mode "serial", on n'affiche pas le numéro de lot mais les numéros de séries des produits à la place

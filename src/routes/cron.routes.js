@@ -114,7 +114,7 @@ router.get('/reset-unassigned-devices', async (req, res) => {
     
     // Si pas de force, exclure les étiquettes déjà réinitialisées
     if (!forceReset) {
-      query += " AND de_reset_at IS NULL";
+      query += " AND DATEDIFF(NOW(), de_reset_at) > 7 "; // Exclure les étiquettes réinitialisées il y a moins de 7 jours
     }
     
     query += " LIMIT 20";
