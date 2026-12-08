@@ -183,7 +183,12 @@ router.get('/update-all-screens', async (req, res) => {
     // Lancer la mise à jour en arrière-plan et retourner immédiatement
     (async () => {
       try {
-        const devices = await Device.findAll();
+        let devices;
+        if(req.query.id ) {
+          devices = await Device.findById(req.query.id);
+        } else {
+          devices = await Device.findAll();
+        }
         let successCount = 0;
         let errorCount = 0;
 
