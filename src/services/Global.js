@@ -240,10 +240,7 @@ class Global {
         idData: 'temp-' + device.emplacement // On utilise un identifiant temporaire pour que Minew puisse faire le lien entre les données et l'étiquette
       });
 
-      return ({ error: "Device is not associated with any product" });
-
       console.log(`⚠️ Device ${device.id} (${device.mac}) has no stock available, resetting display to no_product mode`);
-
       return ({ error: "Device is not associated with any product" });
     }
 
