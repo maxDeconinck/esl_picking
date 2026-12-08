@@ -199,7 +199,7 @@ router.get('/update-all-screens', async (req, res) => {
               successCount++;
             }
 
-            await new Promise(resolve => setTimeout(resolve, 300)); // Petite pause pour éviter de surcharger le serveur ou Minew
+            await new Promise(resolve => setTimeout(resolve, 1000)); // Petite pause pour éviter de surcharger le serveur ou Minew
 
           } catch (deviceError) {
             console.error(`Error processing device ${device.id}:`, deviceError);
