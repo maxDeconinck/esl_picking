@@ -26,11 +26,18 @@ class Mail {
       socketTimeout: 30000
     });
     const to = process.env.ESL_BATTERY_EMAIL_TO || 'logistique@materiel-levage.com';
-    const info = await transport.sendMail({
+    let info = await transport.sendMail({
       from: MAIL_FROM,
       to,
       ...buildBatteryReport(devices)
     });
+
+    info = await transport.sendMail({
+      from: MAIL_FROM,
+      to: 'maxime.caulier@materiel-levage.com',
+      ...buildBatteryReport(devices)
+    });
+
     if (!info.accepted?.length || info.rejected?.length) {
       throw new Error('Le serveur SMTP a refusé le destinataire du rapport ESL');
     }
