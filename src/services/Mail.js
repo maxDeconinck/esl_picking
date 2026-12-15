@@ -26,6 +26,7 @@ class Mail {
       socketTimeout: 30000
     });
     const to = process.env.ESL_BATTERY_EMAIL_TO || 'logistique@materiel-levage.com';
+    
     let info = await transport.sendMail({
       from: MAIL_FROM,
       to,
